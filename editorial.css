@@ -115,6 +115,9 @@
 .project-card:hover .project-action svg { transform: translateX(4px); }
 .dialog-picture { border-bottom: 1px solid var(--border); }
 .dialog-picture img { box-shadow: 0 5px 18px #4e473f15; }
+#dialog-source[hidden] { display: none; }
+.detail-site-link { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.detail-site-link svg { width: 14px; height: 14px; vertical-align: -2px; }
 
 @media (max-width: 1100px) {
   .hero h1 { font-size: 64px; }

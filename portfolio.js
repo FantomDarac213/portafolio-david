@@ -2,6 +2,28 @@
 
 const projects = [
   {
+    id:'isosdrive', name:'ISOSDRIVE', category:'web', label:'Landing pages',
+    subtitle:'Cinco industrias, cinco páginas a medida.',
+    description:'Desarrollé cinco landing pages para ISOSDRIVE que presentan sus servicios de consultoría, capacitación y auditoría para ciberseguridad, automotriz, aeroespacial, gobernanza e infraestructura.',
+    image:'assets/isosdrive-ciberseguridad.webp', imageAlt:'Página de ciberseguridad de ISOSDRIVE con un centro de datos de fondo',
+    domain:'isosdrive.com', color:'#17202b', badge:'5 LANDING PAGES',
+    tags:['Landing pages'],
+    overviewLabel:'Ver las landing pages', approachLabel:'Qué desarrollé',
+    overviewSections:[
+      {title:'Ciberseguridad', url:'https://ciberseguridad.isosdrive.com/', description:'Seguridad de la información, servicios de TI e inteligencia artificial.'},
+      {title:'Automotriz', url:'https://automotriz.isosdrive.com/', description:'Gestión de calidad y seguridad de la información en la cadena de suministro automotriz.'},
+      {title:'Aeroespacial', url:'https://aeroespacial.isosdrive.com/', description:'Gestión de calidad AS9100 para fabricantes de aviación y defensa.'},
+      {title:'Gobernanza', url:'https://gobernanza.isosdrive.com/', description:'Cumplimiento normativo, sistemas antisoborno y canales de denuncias.'},
+      {title:'Infraestructura', url:'https://infraestructura.isosdrive.com/', description:'Gestión de activos, instalaciones y continuidad operativa.'}
+    ],
+    benefitSections:[
+      {title:'Contenido por industria', description:'Cada página reúne las normas aplicables y los servicios de ISOSDRIVE para su sector.'},
+      {title:'Acceso a los servicios', description:'Las páginas ayudan a identificar el servicio adecuado y contactar con el equipo.'}
+    ],
+    stack:['Contenido sectorial','Presentación de servicios','Contacto directo'],
+    note:'La imagen muestra la landing page de Ciberseguridad.'
+  },
+  {
     id:'rebagliati', name:'Rebagliati Diplomados', category:'web', label:'Plataforma educativa',
     subtitle:'Educación conectada, gestión más simple.',
     description:'Participé en la construcción de su web, aula virtual y ERP administrativo para acercar la formación a los estudiantes y facilitar la gestión del equipo.',
@@ -133,7 +155,7 @@ function renderDetailTab(tabName,focus=false) {
   const content = overview
     ? p.overviewSections || [{title:'El contexto',description:p.context},{title:'La experiencia',description:p.experience}]
     : p.benefitSections || [{title:'El reto a resolver',description:p.challenge},{title:'Mi enfoque propuesto',description:p.approach}];
-  panel.innerHTML=`<div class="detail-columns ${content.length===3?'three-columns':''}">${content.map(item=>`<div><h3>${item.title}</h3><p>${item.description}</p></div>`).join('')}</div><div class="detail-points">${(overview?p.tags:p.stack).map(t=>`<span>${t}</span>`).join('')}</div>`;
+  panel.innerHTML=`<div class="detail-columns ${content.length===3?'three-columns':''}">${content.map(item=>`<div><h3>${item.url ? `<a class="detail-site-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title} ${icon('arrow-up')}</a>` : item.title}</h3><p>${item.description}</p></div>`).join('')}</div><div class="detail-points">${(overview?p.tags:p.stack).map(t=>`<span>${t}</span>`).join('')}</div>`;
   detailTabs.forEach(tab=>{
     const selected=tab.dataset.detail===tabName;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;
     if(selected&&focus)tab.focus();
@@ -163,7 +185,9 @@ document.querySelectorAll('[data-project]').forEach(button=>button.addEventListe
   gallery.hidden=!selectedProject.screenshots;
   gallery.innerHTML=selectedProject.screenshots ? `<h3>La app por dentro</h3><p>Capturas oficiales de App Store. Desliza para verlas todas.</p><div class="app-gallery" tabindex="0" role="region" aria-label="Capturas de Seillo">${selectedProject.screenshots.map(s=>`<figure><img src="${s.src}" alt="${s.alt}" width="221" height="480" loading="lazy"><figcaption>${s.caption}</figcaption></figure>`).join('')}</div>` : '';
   document.querySelector('.dialog-picture').style.background='var(--surface-raised)';
-  const source=document.querySelector('#dialog-source');source.href=selectedProject.url;
+  const source=document.querySelector('#dialog-source');
+  source.hidden=!selectedProject.url;
+  if(selectedProject.url)source.href=selectedProject.url;else source.removeAttribute('href');
   source.innerHTML=`${selectedProject.sourceLabel || (selectedProject.screenshots?'Ver en App Store':'Visitar referencia')} ${icon('arrow-up')}`;
   document.querySelector('#detail-overview').textContent=selectedProject.overviewLabel || 'El producto';
   document.querySelector('#detail-approach').textContent=selectedProject.approachLabel || 'Cómo lo abordaría';
